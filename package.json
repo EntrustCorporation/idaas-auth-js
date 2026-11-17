@@ -84,7 +84,7 @@
     "@types/oidc-provider": "9.13.1",
     "@types/web": "0.0.366",
     "knip": "6.45.1",
-    "oidc-provider": "9.13.3",
+    "oidc-provider": "9.15.0",
     "onfido-sdk-ui": "14.89.0",
     "prettier": "3.9.10",
     "rsbuild-plugin-publint": "1.0.0",
