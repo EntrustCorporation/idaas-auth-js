@@ -83,7 +83,7 @@
     "@types/bun": "1.4.5",
     "@types/oidc-provider": "9.13.1",
     "@types/web": "0.0.367",
-    "knip": "6.46.1",
+    "knip": "6.47.0",
     "oidc-provider": "9.15.1",
     "onfido-sdk-ui": "14.90.0",
     "prettier": "3.10.1",
