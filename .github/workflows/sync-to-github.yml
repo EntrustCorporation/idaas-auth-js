@@ -10,7 +10,7 @@ on:
 jobs:
   sync:
     if: github.server_url != 'https://github.com'
-    runs-on: dk-ubcommon2604
+    runs-on: ent-ubuntu2604
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
