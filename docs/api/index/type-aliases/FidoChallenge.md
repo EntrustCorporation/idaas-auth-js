@@ -43,3 +43,11 @@ The number of seconds that the client will wait for the FIDO token to respond. T
 > **timeoutMillis**: `number`
 
 The number of milliseconds that the client will wait for the FIDO token to respond.
+
+---
+
+### userVerification
+
+> **userVerification**: `"DISCOURAGED"` \| `"PREFERRED"` \| `"REQUIRED"`
+
+The user verification requirement for FIDO authentication.
