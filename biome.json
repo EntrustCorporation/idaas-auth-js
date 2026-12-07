@@ -5,13 +5,12 @@
     "clientKind": "git",
     "useIgnoreFile": true
   },
-  "files": { "includes": ["**", "!**/*.md"] },
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
   "formatter": {
     "indentWidth": 2,
     "indentStyle": "space",
     "lineWidth": 120,
-    "includes": ["**", "!**/package.json", "!**/authentication.json", "!test"]
+    "includes": ["**", "!**/package.json", "!**/authentication.json", "!**/CHANGELOG.md", "!test"]
   },
   "linter": {
     "enabled": true,
@@ -36,5 +35,13 @@
         "noUselessElse": "error"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.md"],
+      "formatter": { "lineWidth": 100 },
+      "javascript": { "formatter": { "trailingCommas": "none" } },
+      "markdown": { "formatter": { "proseWrap": "preserve" } }
+    }
+  ]
 }

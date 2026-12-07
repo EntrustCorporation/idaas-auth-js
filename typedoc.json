@@ -12,6 +12,5 @@
   "categorizeByGroup": true,
   "categoryOrder": ["Classes", "Interfaces", "Type Aliases", "Enums", "Functions", "*"],
   "githubPages": false,
-  "cleanOutputDir": true,
-  "formatWithPrettier": true
+  "cleanOutputDir": true
 }

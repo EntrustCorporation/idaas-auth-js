@@ -6,7 +6,7 @@
 
 OIDC+PKCE, in-app RBA/MFA challenges, passwordless (passkey/biometric), DPoP-bound tokens (RFC 9449), RFC 9470/6750 step-up parsing (`parseResponse`). Full feature list: README.md.
 
-**Stack:** TypeScript, rslib (build), Biome+Prettier (lint/format), Bun (dev runtime/test). Core deps: `jose` (JWT/crypto), optional peer `onfido-sdk-ui` (face biometric).
+**Stack:** TypeScript, rslib (build), Biome (lint/format, including Markdown), Bun (dev runtime/test). Core deps: `jose` (JWT/crypto), optional peer `onfido-sdk-ui` (face biometric).
 
 ## Architecture
 
@@ -44,7 +44,7 @@ test/
 Scripts live in `package.json`; a few have non-obvious behavior:
 
 - `bun run api:generate` — run manually after `bun install` (regenerates `src/models/openapi-ts`)
-- `bun run docs:generate` — regenerates `docs/api/` from TypeDoc
+- `bun run docs:generate` — regenerates `docs/api/` from TypeDoc, then formats it with Biome
 - `bun run test:e2e` — Playwright auto-starts the test IdP (`:3000`) and test SPA (`:8080`)
 - `bun run lint:types` — runs `attw` (validates published type exports resolve), distinct from `bun run type-check` (tsc)
 
@@ -86,4 +86,4 @@ Update when architecture, public APIs, directory structure, or dev workflow chan
 
 ---
 
-_Last updated: July 7, 2026_
+_Last updated: December 7, 2026_
