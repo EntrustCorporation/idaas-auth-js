@@ -5,6 +5,7 @@
     "clientKind": "git",
     "useIgnoreFile": true
   },
+  "files": { "includes": ["**", "!**/*.md"] },
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
   "formatter": {
     "indentWidth": 2,

@@ -2,15 +2,16 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "configMigration": true,
   "extends": ["config:best-practices", "security:minimumReleaseAgeNpm", ":automergeAll"],
+  "packageRules": [
+    {
+      "description": "TypeScript 7 ships no JS compiler API. typedoc (TypeStrong/typedoc#3098) and @hey-api/openapi-ts (hey-api/hey-api#4235) import it and crash. Remove once both ship stable TS 7 support.",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    }
+  ],
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": true
-  },
-  "postUpgradeTasks": {
-    "commands": ["bun run docs:generate"],
-    "fileFilters": ["docs/**"],
-    "executionMode": "branch",
-    "installTools": {}
   },
   "osvVulnerabilityAlerts": true
 }
