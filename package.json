@@ -83,7 +83,7 @@
     "@types/web": "0.0.368",
     "knip": "6.51.1",
     "oidc-provider": "9.16.0",
-    "onfido-sdk-ui": "14.90.0",
+    "onfido-sdk-ui": "14.91.1",
     "rsbuild-plugin-publint": "1.0.0",
     "typedoc": "0.28.20",
     "typedoc-plugin-markdown": "4.14.1",
