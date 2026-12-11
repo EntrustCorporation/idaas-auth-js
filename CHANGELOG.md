@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.0](https://entrustcorp.ghe.com/Entrust/idaas-auth-js/compare/v2.4.0...v2.5.0) (2026-12-11)
+
+
+### Features
+
+* update IDaaS API to v5.48 ([#247](https://entrustcorp.ghe.com/Entrust/idaas-auth-js/issues/247)) ([c1dd28b](https://entrustcorp.ghe.com/Entrust/idaas-auth-js/commit/c1dd28bed437e089b06cc12efbc80b2c12f47cbd))
+
 ## [2.4.0](https://entrustcorp.ghe.com/Entrust/idaas-auth-js/compare/v2.3.1...v2.4.0) (2026-09-21)
 
 
