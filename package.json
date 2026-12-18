@@ -75,7 +75,7 @@
     "@happy-dom/global-registrator": "21.0.4",
     "@hey-api/openapi-ts": "0.99.0",
     "@microsoft/api-extractor": "7.61.0",
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@rslib/core": "1.1.2",
     "@tsconfig/bun": "1.0.12",
     "@types/bun": "1.4.5",
