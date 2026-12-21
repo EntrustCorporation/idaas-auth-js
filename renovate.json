@@ -7,6 +7,12 @@
       "description": "TypeScript 7 ships no JS compiler API. typedoc (TypeStrong/typedoc#3098) and @hey-api/openapi-ts (hey-api/hey-api#4235) import it and crash. Remove once both ship stable TS 7 support.",
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<7"
+    },
+    {
+      "description": "Bun updates can need code changes, so they get a pull request of their own and don't hold up the other updates.",
+      "groupName": "Bun",
+      "matchPackageNames": ["bun", "@types/bun", "bun-types", "oven/bun"],
+      "minimumReleaseAge": "3 days"
     }
   ],
   "lockFileMaintenance": {
