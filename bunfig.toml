@@ -3,6 +3,7 @@
 linker = "isolated"
 
 [test]
+environment = "happy-dom"
 preload = ["./happydom.ts"]
 coverage = true
 root = "./test/unit"
