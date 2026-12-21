@@ -10,3 +10,128 @@ root = "./test/unit"
 coveragePathIgnorePatterns = [
     "**/models/openapi-ts/**"
 ]
+
+[fmt]
+printWidth = 120
+# The files Biome's formatter skipped
+ignorePatterns = ["package.json", "authentication.json", "CHANGELOG.md", "/test"]
+
+[fmt.sortImports]
+newlinesBetween = false
+
+[[fmt.overrides]]
+files = ["*.md"]
+options = { printWidth = 100, trailingComma = "none", proseWrap = "preserve" }
+
+[lint]
+
+# The Biome rules the repo ran (the recommended set and the style rules biome.json turned on), mapped to bun lint.
+# Only what Bun's defaults don't already do; each comment names the Biome rule.
+[lint.rules]
+# complexity
+"@typescript-eslint/no-extraneous-class" = "warn" # noStaticOnlyClass
+"@typescript-eslint/no-useless-empty-export" = "warn" # noUselessEmptyExport
+"dot-notation" = "warn" # useLiteralKeys
+"no-extra-label" = "warn" # noUselessLabel
+"no-lone-blocks" = "warn" # noUselessLoneBlockStatements
+"no-sequences" = ["warn", { allowInParentheses = false }] # noCommaOperator
+"no-undef-init" = "warn" # noUselessUndefinedInitialization
+"no-unneeded-ternary" = "warn" # noUselessTernary
+"no-useless-computed-key" = "warn" # useLiteralKeys
+"no-useless-constructor" = "warn" # noUselessConstructor
+"no-useless-rename" = "warn" # noUselessRename
+"prefer-numeric-literals" = "warn" # useNumericLiterals
+"prefer-regex-literals" = "warn" # useRegexLiterals
+"prefer-rest-params" = "warn" # noArguments; Bun default: js: off, ts: warn
+"unicorn/no-static-only-class" = "warn" # noStaticOnlyClass
+"unicorn/no-useless-switch-case" = "warn" # noUselessSwitchCase
+"unicorn/prefer-array-flat-map" = "warn" # useFlatMap
+"unicorn/prefer-array-index-of" = "warn" # useIndexOf
+"unicorn/prefer-date-now" = "warn" # useDateNow
+"unicorn/prefer-math-min-max" = "warn" # useMathMinMax
+
+# correctness
+"no-case-declarations" = "error" # noSwitchDeclarations; Bun default: warn
+"no-constant-condition" = "error" # noConstantCondition; Bun default: warn
+"no-constructor-return" = "error" # noConstructorReturn
+"no-empty-character-class" = "error" # noEmptyCharacterClassInRegex; Bun default: warn
+"no-empty-pattern" = ["error", { allowObjectPatternsAsParameters = false }] # noEmptyPattern; Bun default: warn
+"no-inner-declarations" = ["error", "both"] # noInnerDeclarations
+"no-loss-of-precision" = ["error", { ignoreDecimals = false }] # noPrecisionLoss; Bun default: error
+"no-nonoctal-decimal-escape" = "error" # noNonoctalDecimalEscape; Bun default: warn
+"no-self-assign" = "error" # noSelfAssign; Bun default: warn
+"no-use-before-define" = ["error", { functions = false, classes = false, variables = false, allowNamedExports = true }] # noInvalidUseBeforeDeclaration
+"oxc/bad-min-max-func" = "error" # noConstantMathMinMaxClamp
+"require-yield" = "error" # useYield; Bun default: warn
+"unicorn/new-for-builtins" = "error" # noInvalidBuiltinInstantiation
+
+# performance
+"unicorn/prefer-dom-node-text-content" = "warn" # useDomNodeTextContent
+
+# security
+"no-eval" = "error" # noGlobalEval
+"no-script-url" = "error" # noScriptUrl
+"react/jsx-no-script-url" = "error" # noScriptUrl
+
+# style
+"@typescript-eslint/no-inferrable-types" = "error" # noInferrableTypes
+"@typescript-eslint/no-non-null-assertion" = "warn" # noNonNullAssertion
+"@typescript-eslint/prefer-as-const" = "error" # useAsConstAssertion; Bun default: js: off, ts: warn
+"@typescript-eslint/prefer-enum-initializers" = "error" # useEnumInitializers
+"@typescript-eslint/prefer-function-type" = "warn" # useShorthandFunctionType
+"@typescript-eslint/prefer-literal-enum-member" = "warn" # useLiteralEnumMembers
+"default-param-last" = "error" # useDefaultParameterLast
+"import/enforce-node-protocol-usage" = ["warn", "always"] # useNodejsImportProtocol
+"no-array-constructor" = "warn" # useArrayLiterals; Bun default: js: off, ts: warn
+"no-else-return" = "error" # noUselessElse
+"no-param-reassign" = "error" # noParameterAssign
+"one-var" = ["error", "never"] # useSingleVarDeclarator
+"prefer-const" = "warn" # useConst; Bun default: js: off, ts: warn
+"prefer-exponentiation-operator" = "warn" # useExponentiationOperator
+"prefer-template" = "warn" # useTemplate
+"unicorn/prefer-node-protocol" = "warn" # useNodejsImportProtocol
+"unicorn/prefer-number-properties" = "error" # useNumberNamespace
+
+# suspicious
+"@typescript-eslint/adjacent-overload-signatures" = "warn" # useAdjacentOverloadSignatures
+"@typescript-eslint/no-invalid-void-type" = "warn" # noConfusingVoidType
+"@typescript-eslint/no-non-null-asserted-optional-chain" = "error" # noNonNullAssertedOptionalChain; Bun default: js: off, ts: warn
+"@typescript-eslint/no-unsafe-declaration-merging" = "error" # noUnsafeDeclarationMerging; Bun default: js: off, ts: warn
+"@typescript-eslint/prefer-namespace-keyword" = "error" # useNamespaceKeyword; Bun default: js: off, ts: warn
+"default-case-last" = "warn" # useDefaultSwitchClauseLast
+"eqeqeq" = ["error", "always", { null = "ignore" }] # noDoubleEquals
+"no-control-regex" = "error" # noControlCharactersInRegex; Bun default: warn
+"no-global-assign" = "error" # noGlobalAssign; Bun default: warn
+"no-irregular-whitespace" = "warn" # noIrregularWhitespace; Bun default: error
+"no-label-var" = "error" # noLabelVar
+"no-octal-escape" = "warn" # noOctalEscape
+"no-proto" = "warn" # noProto
+"no-self-compare" = "error" # noSelfCompare
+"no-shadow-restricted-names" = "error" # noShadowRestrictedNames; Bun default: warn
+"no-template-curly-in-string" = "warn" # noTemplateCurlyInString
+"prefer-object-has-own" = "warn" # noPrototypeBuiltins
+"unicorn/no-document-cookie" = "warn" # noDocumentCookie
+"unicorn/no-instanceof-array" = "warn" # useIsArray
+"unicorn/no-thenable" = "error" # noThenProperty
+
+# Off in TypeScript files by default (the type checker reports these), but tsc only checks src/ and test/.
+# Not no-redeclare (noRedeclare): in TypeScript files it reports a const and a type with the same name, which TypeScript allows
+"constructor-super" = "error" # noInvalidConstructorSuper; Bun default: js: error, ts: off
+"getter-return" = "error" # useGetterReturn; Bun default: js: error, ts: off
+"no-class-assign" = "error" # noClassAssign; Bun default: js: error, ts: off
+"no-const-assign" = "error" # noConstAssign; Bun default: js: error, ts: off
+"no-dupe-args" = "error" # noDuplicateParameters; Bun default: js: error, ts: off
+"no-dupe-class-members" = "error" # noDuplicateClassMembers; Bun default: js: error, ts: off
+"no-dupe-keys" = "error" # noDuplicateObjectKeys; Bun default: js: error, ts: off
+"no-func-assign" = "error" # noFunctionAssign; Bun default: js: error, ts: off
+"no-import-assign" = "error" # noImportAssign; Bun default: js: error, ts: off
+"no-new-native-nonconstructor" = "error" # noInvalidBuiltinInstantiation; Bun default: js: error, ts: off
+"no-obj-calls" = "error" # noGlobalObjectCalls; Bun default: js: error, ts: off
+"no-setter-return" = "error" # noSetterReturn; Bun default: js: warn, ts: off
+"no-this-before-super" = "error" # noUnreachableSuper; Bun default: js: error, ts: off
+"no-unreachable" = "error" # noUnreachable; Bun default: js: warn, ts: off
+"no-unsafe-negation" = "error" # noUnsafeNegation; Bun default: js: error, ts: off
+"no-with" = "error" # noWith; Bun default: js: warn, ts: off
+
+# Need types: with this on, bun lint type checks the TypeScript files first
+"@typescript-eslint/prefer-optional-chain" = "warn" # useOptionalChain

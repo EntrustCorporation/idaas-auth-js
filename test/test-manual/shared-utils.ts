@@ -1,4 +1,4 @@
-/** biome-ignore-all lint/suspicious/noExplicitAny: Test responses */
+/* eslint-disable @typescript-eslint/no-explicit-any -- Test responses */
 import { IdaasClient } from "../../src";
 import { STORAGE_KEYS } from "./constants";
 
