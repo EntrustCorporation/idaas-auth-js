@@ -120,7 +120,7 @@ describe("IdaasClient.getAccessToken", () => {
   test("throws when none of the requested acr values match", async () => {
     storeToken({ ...TEST_ACCESS_TOKEN_OBJECT, acr: "urn:acr:bronze", accessToken: "bronzeToken" });
 
-    expect(
+    await expect(
       NO_DEFAULT_IDAAS_CLIENT.getAccessToken({
         acrValues: "urn:acr:silver urn:acr:gold",
         audience: TEST_AUDIENCE,

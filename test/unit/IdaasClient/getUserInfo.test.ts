@@ -27,8 +27,8 @@ describe("IdaasClient.getUserInfo", () => {
     localStorage.clear();
   });
 
-  test("throws error if no user info access token", () => {
-    expect(async () => {
+  test("throws error if no user info access token", async () => {
+    await expect(async () => {
       await NO_DEFAULT_IDAAS_CLIENT.getUserInfo();
     }).toThrowError();
   });

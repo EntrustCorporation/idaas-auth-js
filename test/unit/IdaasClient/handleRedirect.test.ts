@@ -77,17 +77,17 @@ describe("IdaasClient.handleRedirect", () => {
       window.location.href = loginSuccessUrl;
     });
 
-    test("throws error if client params are not stored", () => {
-      expect(async () => {
+    test("throws error if client params are not stored", async () => {
+      await expect(async () => {
         await NO_DEFAULT_IDAAS_CLIENT.oidc.handleRedirect();
       }).toThrowError("client");
     });
 
-    test("throws error if state does not match stored state", () => {
+    test("throws error if state does not match stored state", async () => {
       storeData({ clientParams: true });
       window.location.href = `${TEST_BASE_URI}?code=${TEST_CODE}&state=different_state`;
 
-      expect(async () => {
+      await expect(async () => {
         await NO_DEFAULT_IDAAS_CLIENT.oidc.handleRedirect();
       }).toThrowError();
     });
@@ -104,11 +104,11 @@ describe("IdaasClient.handleRedirect", () => {
       expect(requestToTokenEndpoint).toBeTruthy();
     });
 
-    test("throws error if no token params stored", () => {
+    test("throws error if no token params stored", async () => {
       storeData({ clientParams: true });
       window.location.href = loginSuccessUrl;
 
-      expect(async () => {
+      await expect(async () => {
         await NO_DEFAULT_IDAAS_CLIENT.oidc.handleRedirect();
       }).toThrowError();
     });

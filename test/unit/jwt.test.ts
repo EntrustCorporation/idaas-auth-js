@@ -20,12 +20,12 @@ describe("jwt.ts", () => {
   describe("validateIdToken", () => {
     test("throw error if idToken not supplied", async () => {
       const promise = validateIdToken({ ...TEST_VALIDATE_ID_TOKEN_PARAMS, idToken: undefined });
-      expect(promise).rejects.toThrow("ID");
+      await expect(promise).rejects.toThrow("ID");
     });
 
     test("throw error if idToken is not signed JWT or JSON object", async () => {
       const promise = validateIdToken({ ...TEST_VALIDATE_ID_TOKEN_PARAMS, idToken: "notValid" });
-      expect(promise).rejects.toThrow("format");
+      await expect(promise).rejects.toThrow("format");
     });
 
     test("throw error if sub claim missing", async () => {
@@ -33,7 +33,7 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: { ...TEST_JWT_PAYLOAD, sub: undefined },
       });
-      expect(promise).rejects.toThrow("sub");
+      await expect(promise).rejects.toThrow("sub");
     });
 
     test("throw error if iat claim missing", async () => {
@@ -41,7 +41,7 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: { ...TEST_JWT_PAYLOAD, iat: undefined },
       });
-      expect(promise).rejects.toThrow("iat");
+      await expect(promise).rejects.toThrow("iat");
     });
 
     test("throw error if iss claim missing", async () => {
@@ -49,7 +49,7 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: { ...TEST_JWT_PAYLOAD, iss: undefined },
       });
-      expect(promise).rejects.toThrow("iss");
+      await expect(promise).rejects.toThrow("iss");
     });
 
     test("throw error if aud claim missing", async () => {
@@ -57,7 +57,7 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: { ...TEST_JWT_PAYLOAD, aud: undefined },
       });
-      expect(promise).rejects.toThrow("aud");
+      await expect(promise).rejects.toThrow("aud");
     });
 
     test("throw error if exp claim missing", async () => {
@@ -65,7 +65,7 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: { ...TEST_JWT_PAYLOAD, exp: undefined },
       });
-      expect(promise).rejects.toThrow("exp");
+      await expect(promise).rejects.toThrow("exp");
     });
 
     test("throw error if iss claim does not match expected", async () => {
@@ -73,7 +73,7 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: { ...TEST_JWT_PAYLOAD, iss: "different" },
       });
-      expect(promise).rejects.toThrow("iss");
+      await expect(promise).rejects.toThrow("iss");
     });
 
     test("throw error if aud claim as string does not match expected", async () => {
@@ -81,7 +81,7 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: { ...TEST_JWT_PAYLOAD, aud: "different" },
       });
-      expect(promise).rejects.toThrow("aud");
+      await expect(promise).rejects.toThrow("aud");
     });
 
     test("throw error if aud claim as array does not include expected", async () => {
@@ -89,7 +89,7 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: { ...TEST_JWT_PAYLOAD, aud: ["different"] },
       });
-      expect(promise).rejects.toThrow("array");
+      await expect(promise).rejects.toThrow("array");
     });
 
     test("throw error if more than one audience and azp claim is missing", async () => {
@@ -97,7 +97,7 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: { ...TEST_JWT_PAYLOAD, aud: [TEST_CLIENT_ID, "different"], azp: undefined },
       });
-      expect(promise).rejects.toThrow("azp");
+      await expect(promise).rejects.toThrow("azp");
     });
 
     test("throw error if more than one audience and azp claim is different than expected", async () => {
@@ -105,7 +105,7 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: { ...TEST_JWT_PAYLOAD, aud: [TEST_CLIENT_ID, "different"], azp: "different" },
       });
-      expect(promise).rejects.toThrow("match");
+      await expect(promise).rejects.toThrow("match");
     });
 
     test("throw error if alg claim is not supported", async () => {
@@ -114,7 +114,7 @@ describe("jwt.ts", () => {
         idToken: TEST_RS256_TOKEN,
         idTokenSigningAlgValuesSupported: ["PS256"],
       });
-      expect(promise).rejects.toThrow("alg");
+      await expect(promise).rejects.toThrow("alg");
     });
 
     test("throw error if user requested algorithm list excludes token alg", async () => {
@@ -123,7 +123,7 @@ describe("jwt.ts", () => {
         idToken: TEST_RS256_TOKEN,
         allowedIdTokenSigningAlgorithms: ["PS256"],
       });
-      expect(promise).rejects.toThrow("allowed");
+      await expect(promise).rejects.toThrow("allowed");
     });
 
     test("throw error if user requested algorithm list contains unsupported algorithm", async () => {
@@ -132,7 +132,7 @@ describe("jwt.ts", () => {
         idToken: TEST_RS256_TOKEN,
         allowedIdTokenSigningAlgorithms: ["HS256"],
       });
-      expect(promise).rejects.toThrow("unsupported");
+      await expect(promise).rejects.toThrow("unsupported");
     });
 
     test("throw error if idToken is an unsigned object", async () => {
@@ -140,12 +140,12 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: TEST_JWT_PAYLOAD,
       });
-      expect(promise).rejects.toThrow("none");
+      await expect(promise).rejects.toThrow("none");
     });
 
     test("throw error if token is expired", async () => {
       const promise = validateIdToken({ ...TEST_VALIDATE_ID_TOKEN_PARAMS, idToken: { ...TEST_JWT_PAYLOAD, exp: 0 } });
-      expect(promise).rejects.toThrow("exp");
+      await expect(promise).rejects.toThrow("exp");
     });
 
     test("throw error if iat claim is in the future", async () => {
@@ -153,7 +153,7 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: { ...TEST_JWT_PAYLOAD, iat: Math.floor(Date.now() / 1000) + 60 },
       });
-      expect(promise).rejects.toThrow("iat");
+      await expect(promise).rejects.toThrow("iat");
     });
 
     test("throw error if iat claim is not a valid number", async () => {
@@ -161,7 +161,7 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: { ...TEST_JWT_PAYLOAD, iat: Number.POSITIVE_INFINITY },
       });
-      expect(promise).rejects.toThrow("numeric");
+      await expect(promise).rejects.toThrow("numeric");
     });
 
     test("throw error if iat claim is after exp claim", async () => {
@@ -173,7 +173,7 @@ describe("jwt.ts", () => {
           exp: Math.floor(Date.now() / 1000) + 60,
         },
       });
-      expect(promise).rejects.toThrow("later than");
+      await expect(promise).rejects.toThrow("later than");
     });
 
     test("token is used before nbf claim", async () => {
@@ -181,7 +181,7 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: { ...TEST_JWT_PAYLOAD, nbf: Math.floor(Math.floor(Date.now() / 1000) + 60) },
       });
-      expect(promise).rejects.toThrow("nbf");
+      await expect(promise).rejects.toThrow("nbf");
     });
 
     test("throw error if nonce claim missing", async () => {
@@ -189,7 +189,7 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: { ...TEST_JWT_PAYLOAD, nonce: undefined },
       });
-      expect(promise).rejects.toThrow("nonce");
+      await expect(promise).rejects.toThrow("nonce");
     });
 
     test("throw error if nonce is different than expected", async () => {
@@ -197,7 +197,7 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: { ...TEST_JWT_PAYLOAD, nonce: "different" },
       });
-      expect(promise).rejects.toThrow("match");
+      await expect(promise).rejects.toThrow("match");
     });
 
     test("throw error if acr claim is not supported", async () => {
@@ -205,7 +205,7 @@ describe("jwt.ts", () => {
         ...TEST_VALIDATE_ID_TOKEN_PARAMS,
         idToken: { ...TEST_JWT_PAYLOAD, acr: "different" },
       });
-      expect(promise).rejects.toThrow("supported");
+      await expect(promise).rejects.toThrow("supported");
     });
 
     test("throw error if requested acr values are provided but acr claim is missing", async () => {
@@ -224,7 +224,7 @@ describe("jwt.ts", () => {
         idToken: createRs256Token({ ...TEST_JWT_PAYLOAD, acr: undefined }),
         requestedAcrValues: ["1"],
       });
-      expect(promise).rejects.toThrow("acr");
+      await expect(promise).rejects.toThrow("acr");
     });
 
     test("throw error if acr claim is not one of requested acr values", async () => {
@@ -243,7 +243,7 @@ describe("jwt.ts", () => {
         idToken: createRs256Token({ ...TEST_JWT_PAYLOAD, acr: "1" }),
         requestedAcrValues: ["2"],
       });
-      expect(promise).rejects.toThrow("requested");
+      await expect(promise).rejects.toThrow("requested");
     });
 
     test("successful validation when acr claim is one of requested acr values", async () => {

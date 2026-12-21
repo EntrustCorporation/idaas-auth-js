@@ -42,7 +42,7 @@ describe("IdaasClient.oidc.login", () => {
     window.location.href = startLocation;
   });
 
-  test("throws error if attempting to login with popup, but web_message response mode not supported", () => {
+  test("throws error if attempting to login with popup, but web_message response mode not supported", async () => {
     const oidcConfig = { ...TEST_OIDC_CONFIG, response_modes_supported: ["query"] };
     // Create a new mockFetch that will be used in this test only
     // @ts-expect-error non full type
@@ -63,7 +63,7 @@ describe("IdaasClient.oidc.login", () => {
       storageType: "localstorage",
     });
 
-    expect(async () => {
+    await expect(async () => {
       await idaasClient.oidc.login({ popup: true });
     }).toThrowError();
 
