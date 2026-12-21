@@ -48,7 +48,7 @@
     "type-check": "tsc",
     "docs:generate": "typedoc && bun fmt docs/api",
     "docs:watch": "typedoc --watch",
-    "lint": "bun lint --no-script",
+    "lint": "bun lint --no-script && bun fmt --check",
     "lint:types": "attw .",
     "lint:commits": "commitlint --from HEAD~10 --to HEAD --verbose",
     "lint:knip": "knip",

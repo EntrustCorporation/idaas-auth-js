@@ -62,9 +62,9 @@ Use `HttpJwtAuthorizer` with your IDaaS issuer and audience:
 
 ```typescript
 import * as apigwv2 from "aws-cdk-lib/aws-apigatewayv2";
+import { HttpMethod } from "aws-cdk-lib/aws-apigatewayv2";
 import { HttpJwtAuthorizer } from "aws-cdk-lib/aws-apigatewayv2-authorizers";
 import { HttpLambdaIntegration } from "aws-cdk-lib/aws-apigatewayv2-integrations";
-import { HttpMethod } from "aws-cdk-lib/aws-apigatewayv2";
 
 const api = new apigwv2.HttpApi(this, "api", {
   apiName: "my-api"

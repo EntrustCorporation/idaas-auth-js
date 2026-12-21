@@ -1,6 +1,6 @@
 import { decodeJwt } from "jose";
-import { AuthenticationTransaction } from "./AuthenticationTransaction";
 import { logoutSilently } from "./api";
+import { AuthenticationTransaction } from "./AuthenticationTransaction";
 import type { IdaasContext } from "./IdaasContext";
 import type {
   AuthenticationRequestParams,

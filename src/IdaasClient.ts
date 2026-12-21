@@ -1,6 +1,6 @@
 import type { JWTPayload } from "jose";
-import { AuthClient } from "./AuthClient";
 import { getUserInfo, type RefreshTokenRequest, requestToken, type TokenResponse } from "./api";
+import { AuthClient } from "./AuthClient";
 import { IdaasContext, type NormalizedTokenOptions } from "./IdaasContext";
 import type { DpopHeadersOptions, IdaasClientOptions, TokenOptions, UserClaims } from "./models";
 import { OidcClient } from "./OidcClient";

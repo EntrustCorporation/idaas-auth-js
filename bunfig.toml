@@ -7,9 +7,7 @@ environment = "happy-dom"
 preload = ["./happydom.ts"]
 coverage = true
 root = "./test/unit"
-coveragePathIgnorePatterns = [
-    "**/models/openapi-ts/**"
-]
+coveragePathIgnorePatterns = ["**/models/openapi-ts/**"]
 
 [fmt]
 printWidth = 120
@@ -28,6 +26,9 @@ options = { printWidth = 100, trailingComma = "none", proseWrap = "preserve" }
 # The Biome rules the repo ran (the recommended set and the style rules biome.json turned on), mapped to bun lint.
 # Only what Bun's defaults don't already do; each comment names the Biome rule.
 [lint.rules]
+# Report what bun fmt would change, including the order of imports, as biome ci did
+"bun/format" = "error"
+
 # complexity
 "@typescript-eslint/no-extraneous-class" = "warn" # noStaticOnlyClass
 "@typescript-eslint/no-useless-empty-export" = "warn" # noUselessEmptyExport
