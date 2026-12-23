@@ -45,9 +45,10 @@ Scripts live in `package.json`; a few have non-obvious behavior:
 
 - `bun run api:generate` — run manually after `bun install` (regenerates `src/models/openapi-ts`)
 - `bun run docs:generate` — regenerates `docs/api/` from TypeDoc, then formats it with `bun fmt`
-- `bun run lint` — `bun lint` with the rules in `bunfig.toml` (formatting and import order included), then `bun fmt --check`, which also covers Markdown, JSON and YAML; `bun run fix` fixes what it can
+- `bun run lint` — `bun lint` with the rules in `bunfig.toml` (formatting and import order included); `bun run format --check` also covers Markdown, JSON and YAML, and `bun run fix` fixes what it can
+- `bun run ci` — what CI checks after generating the API client and the docs: lint, format check, type check, knip, build, attw and unit tests
 - `bun run test:e2e` — Playwright auto-starts the test IdP (`:3000`) and test SPA (`:8080`)
-- `bun run lint:types` — runs `attw` (validates published type exports resolve), distinct from `bun run type-check` (tsc)
+- `bun run lint:types` — runs `attw` (validates published type exports resolve), distinct from `bun run typecheck` (tsc)
 
 ### Commit Messages
 
