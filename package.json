@@ -82,7 +82,7 @@
     "@types/oidc-provider": "9.16.1",
     "@types/web": "0.0.369",
     "happy-dom": "21.0.4",
-    "knip": "6.56.2",
+    "knip": "6.57.0",
     "oidc-provider": "9.16.2",
     "onfido-sdk-ui": "14.92.0",
     "rsbuild-plugin-publint": "1.0.0",
