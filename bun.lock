@@ -21,7 +21,7 @@
         "@types/web": "0.0.369",
         "happy-dom": "21.0.4",
         "knip": "6.58.0",
-        "oidc-provider": "9.16.3",
+        "oidc-provider": "9.16.4",
         "onfido-sdk-ui": "14.92.0",
         "rsbuild-plugin-publint": "1.0.0",
         "typedoc": "0.28.20",
@@ -611,7 +611,7 @@
 
     "ohash": ["ohash@2.0.12", "", {}, "sha512-65S/5gk9YSsaRjcyf7Nfa6h/d3E8/1gslpXfI4W7Dxn/oap8IKRuNT5VXkLQ1YFKIEg4apRY4Pj6aiwFzrDdmw=="],
 
-    "oidc-provider": ["oidc-provider@9.16.3", "", { "dependencies": { "debug": "^4.4.3", "jose": "^6.2.17", "koa": "^3.3.0" } }, "sha512-5Qps3HsU4Nn42BED8JCA4aovHvN0pl5s/+F4dOUzuCmBnvCBq648pKAauHs2Fy4+vNqjrmH2b4Z7QtE54g//KA=="],
+    "oidc-provider": ["oidc-provider@9.16.4", "", { "dependencies": { "debug": "^4.4.3", "jose": "^6.3.1", "koa": "^3.3.1" } }, "sha512-omQyOHpjwOWgoEa7oUM4+vnmPgeCrgJ9MAvspkEBAjmPOv/FKulcFNlsZAp0VrXJP6CuvwT61KRwHTqfH18lvQ=="],
 
     "on-finished": ["on-finished@2.4.2", "", { "dependencies": { "ee-first": "1.1.1" } }, "sha512-ATWUv387i+nLD49EiDoOft5scf32Vsdz3ktrQJG9bi7jRFmaXTssvyvj1EmeKVVgvesbqUtvQQvaS2TpTukAZQ=="],
 
